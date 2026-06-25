@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حل مسئله کوله پشتی ۰/۱</title>
+    <style>
+        /* استایل کلی صفحه با پس‌زمینه آبی */
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #2980b9; /* رنگ آبی اصلی پس‌زمینه */
+            color: white; /* رنگ سفید برای تمام متن‌ها جهت خوانایی */
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* کادر اصلی فرم */
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #1f618d; /* آبی تیره‌تر برای کادر وسط */
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* سربرگ توضیح دهنده الگوریتم و کارکرد آن */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #5dade2;
+            padding-bottom: 15px;
+        }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+        }
+        header p {
+            margin: 0;
+            font-size: 13px;
+            color: #d4e6f1;
+            line-height: 1.6;
+        }
+
+        /* بخش‌های فرم دریافت داده */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #5dade2;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #2c3e50;
+        }
+
+        /* دکمه ساده با داخل سفید */
+        button {
+            background-color: white; /* داخل دکمه سفید */
+            color: #1f618d; /* رنگ متن دکمه هماهنگ با پس‌زمینه کادر */
+            border: 1px solid white;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #eaecee; /* تغییر رنگ ملایم هنگام نگه داشتن موس */
+        }
+
+        
+        .error {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #2471a3;
+            border: 1px solid #5dade2;
+            border-radius: 4px;
+        }
+        .result h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #5dade2;
+            padding-bottom: 8px;
+            font-size: 16px;
+        }
+
+        /* جدول نتایج */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #5dade2;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #1b4f72;
+        }
+        
+        tr.selected {
+            background-color: #1e8449; 
+        }
+        tr.not-selected {
+            background-color: #922b21; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <header>
+            <h1>الگوریتم کوله‌پشتی ۰/۱</h1>
+            <p>این برنامه با دریافت وزن، سود اشیاء و ظرفیت کوله‌پشتی، با استفاده از روش برنامه‌نویسی پویا بهترین ترکیب از اشیاء را برای کسب بیشترین سود ممکن محاسبه و انتخاب می‌کند.</p>
+        </header>
+        
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="weights">وزن اشیاء (با کاما جدا کنید):</label>
+                <input type="text" id="weights" name="weights" placeholder="مثال: 2, 3, 4, 5" required>
+            </div>
+            <div class="form-group">
+                <label for="values">سود اشیاء (با کاما جدا کنید):</label>
+                <input type="text" id="values" name="values" placeholder="مثال: 3, 4, 5, 6" required>
+            </div>
+            <div class="form-group">
+                <label for="capacity">ظرفیت کل کوله‌پشتی:</label>
+                <input type="number" id="capacity" name="capacity" placeholder="مثال: 5" required>
+            </div>
+            
+            <button type="submit">محاسبه</button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+                <h3>نتیجه نهایی</h3>
+                <p><strong>حداکثر سود ممکن:</strong> {{ result.max_value }}</p>
+                <p><strong>ترتیب انتخاب‌ها (۰ و ۱):</strong> {{ result.selections }}</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>شماره شیء</th>
+                            <th>وزن</th>
+                            <th>سود</th>
+                            <th>وضعیت (0/1)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in result['items'] %}
+                            <tr class="{% if item.selected == 1 %}selected{% else %}not-selected{% endif %}">
+                                <td>{{ item.index }}</td>
+                                <td>{{ item.weight }}</td>
+                                <td>{{ item.value }}</td>
+                                <td>{{ 'انتخاب شده (۱)' if item.selected == 1 else 'انتخاب نشده (۰)' }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
